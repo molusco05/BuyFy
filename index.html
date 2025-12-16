@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BuyFy - Sua Loja Online</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #091444 0%, #9cd8dc 100%);
+            min-height: 100vh;
+        }
+
+        /* Navbar */
+        .navbar {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 1.5rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .navbar h1 {
+            font-size: 2rem;
+            color: #091444;
+            flex: 1;
+            text-align: center;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        .btn-painel {
+            background:  #091444;
+            color:#9cd8dc ;
+            border: none;
+            padding: 0.75rem 2rem;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-painel:hover {
+            background: #091444;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.6);
+        }
+
+        /* Container de produtos */
+        .products-container {
+            max-width: 1400px;
+            margin: 3rem auto;
+            padding: 0 2rem;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        /* Card de produto */
+        .product-card {
+            background:#9cd8dc;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .product-image {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            background: linear-gradient(135deg,  #091444 0%, #9cd8dc  100%);
+        }
+
+        .product-info {
+            padding: 1.5rem;
+        }
+
+        .product-title {
+            font-size: 1.5rem;
+            color: #333;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+
+        .product-description {
+            color: #666;
+            margin-bottom: 1rem;
+            line-height: 1.6;
+            font-size: 0.95rem;
+        }
+
+        .product-price {
+            font-size: 1.8rem;
+            color:  #091444;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .btn-comprar {
+            width: 100%;
+            background: #091444;
+            color: white;
+            border: none;
+            padding: 1rem;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .btn-comprar:hover {
+            background:  #091444;
+            transform: scale(1.02);
+        }
+
+        /* Dashboard/Painel */
+        .dashboard {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 2000;
+            overflow-y: auto;
+        }
+
+        .dashboard.active {
+            display: block;
+        }
+
+        .dashboard-content {
+            max-width: 900px;
+            margin: 2rem auto;
+            background:#9cd8dc ;
+            border-radius: 15px;
+            padding: 2rem;
+        }
+
+        .dashboard-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+
+        .dashboard-header h2 {
+            color: #333;
+            font-size: 2rem;
+        }
+
+        .btn-close {
+            background:#9cd8dc ;
+            color: white;
+            border: none;
+            padding: 0.5rem 1.5rem;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .login-form, .admin-panel {
+            display: none;
+        }
+
+        .login-form.active, .admin-panel.active {
+            display: block;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: #333;
+            font-weight: 600;
+        }
+
+        .form-group input, .form-group textarea {
+            width: 100%;
+            padding: 0.75rem;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border-color 0.3s ease;
+        }
+
+        .form-group input:focus, .form-group textarea:focus {
+            outline: none;
+            border-color:  #091444;
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .btn-submit {
+            width: 100%;
+            background:  #091444;
+            color: #9cd8dc ;
+            border: none;
+            padding: 1rem;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 600;
+            margin-top: 1rem;
+        }
+
+        .btn-submit:hover {
+            background: #091444;
+        }
+
+        .product-list {
+            margin-top: 2rem;
+        }
+
+        .product-item {
+            background: #9cd8dc ;
+            padding: 1rem;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .product-item-info {
+            flex: 1;
+        }
+
+        .product-item-actions {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .btn-edit, .btn-delete {
+            padding: 0.5rem 1rem;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .btn-edit {
+            background:#9cd8dc ;
+            color: white;
+        }
+
+        .btn-delete {
+            background: #9cd8dc ;
+            color: white;
+        }
+
+        .btn-add {
+            background: #9cd8dc ;
+            color: white;
+            border: none;
+            padding: 1rem 2rem;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            margin-bottom: 2rem;
+        }
+
+        .error-message {
+            color: #9cd8dc ;
+            margin-top: 0.5rem;
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 768px) {
+            .navbar {
+                padding: 1rem;
+            }
+
+            .navbar h1 {
+                font-size: 1.5rem;
+            }
+
+            .products-container {
+                grid-template-columns: 1fr;
+                padding: 0 1rem;
+            }
+
+            .dashboard-content {
+                margin: 1rem;
+                padding: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div></div>
+        <h1>BuyFy</h1>
+        <button class="btn-painel" onclick="openDashboard()">PAINEL</button>
+    </nav>
+
+    <!-- Container de Produtos -->
+    <div class="products-container" id="productsContainer"></div>
+
+    <!-- Dashboard -->
+    <div class="dashboard" id="dashboard">
+        <div class="dashboard-content">
+            <div class="dashboard-header">
+                <h2>Painel Administrativo</h2>
+                <button class="btn-close" onclick="closeDashboard()">Fechar</button>
+            </div>
+
+            <!-- Login Form -->
+            <div class="login-form active" id="loginForm">
+                <form onsubmit="login(event)">
+                    <div class="form-group">
+                        <label>Usuário</label>
+                        <input type="text" id="username" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Senha</label>
+                        <input type="password" id="password" required>
+                    </div>
+                    <div class="error-message" id="loginError"></div>
+                    <button type="submit" class="btn-submit">Entrar</button>
+                </form>
+            </div>
+
+            <!-- Admin Panel -->
+            <div class="admin-panel" id="adminPanel">
+                <button class="btn-add" onclick="showProductForm()">+ Adicionar Produto</button>
+                
+                <div id="productFormContainer" style="display: none;">
+                    <h3 id="formTitle">Novo Produto</h3>
+                    <form onsubmit="saveProduct(event)">
+                        <input type="hidden" id="editingId">
+                        <div class="form-group">
+                            <label>Título</label>
+                            <input type="text" id="productTitle" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Descrição</label>
+                            <textarea id="productDescription" required></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label>Preço (R$)</label>
+                            <input type="number" step="0.01" id="productPrice" required>
+                        </div>
+                        <div class="form-group">
+                            <label>URL da Imagem</label>
+                            <input type="url" id="productImage" placeholder="https://exemplo.com/imagem.jpg" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Link de Compra</label>
+                            <input type="url" id="productLink" placeholder="https://seusite.com/checkout" required>
+                        </div>
+                        <button type="submit" class="btn-submit">Salvar Produto</button>
+                        <button type="button" class="btn-close" onclick="hideProductForm()" style="width: 100%; margin-top: 0.5rem;">Cancelar</button>
+                    </form>
+                </div>
+
+                <div class="product-list" id="productList"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let products = [];
+        let isLoggedIn = false;
+        const ADMIN_USER = 'admin';
+        const ADMIN_PASS = 'admin123';
+
+        function init() {
+            const savedProducts = JSON.parse(localStorage.getItem('buyfy_products') || '[]');
+            if (savedProducts.length === 0) {
+                products = [
+                    {
+                        id: 1,
+                        title: 'Produto Exemplo 1',
+                        description: 'Descrição detalhada do produto exemplo 1. Qualidade garantida!',
+                        price: 99.90,
+                        image: 'https://via.placeholder.com/300x250/667eea/ffffff?text=Produto+1',
+                        link: 'https://exemplo.com/produto1'
+                    },
+                    {
+                        id: 2,
+                        title: 'Produto Exemplo 2',
+                        description: 'Descrição detalhada do produto exemplo 2. Melhor custo-benefício!',
+                        price: 149.90,
+                        image: 'https://via.placeholder.com/300x250/764ba2/ffffff?text=Produto+2',
+                        link: 'https://exemplo.com/produto2'
+                    },
+                    {
+                        id: 3,
+                        title: 'Produto Exemplo 3',
+                        description: 'Descrição detalhada do produto exemplo 3. Entrega rápida!',
+                        price: 199.90,
+                        image: 'https://via.placeholder.com/300x250/667eea/ffffff?text=Produto+3',
+                        link: 'https://exemplo.com/produto3'
+                    }
+                ];
+                saveToStorage();
+            } else {
+                products = savedProducts;
+            }
+            renderProducts();
+        }
+
+        function saveToStorage() {
+            localStorage.setItem('buyfy_products', JSON.stringify(products));
+        }
+
+        function renderProducts() {
+            const container = document.getElementById('productsContainer');
+            container.innerHTML = products.map(product => `
+                <div class="product-card">
+                    <img src="${product.image}" alt="${product.title}" class="product-image" onerror="this.src='https://via.placeholder.com/300x250/667eea/ffffff?text=Sem+Imagem'">
+                    <div class="product-info">
+                        <h3 class="product-title">${product.title}</h3>
+                        <p class="product-description">${product.description}</p>
+                        <div class="product-price">R$ ${product.price.toFixed(2)}</div>
+                        <button class="btn-comprar" onclick="buyProduct('${product.link}')">COMPRAR AGORA</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function buyProduct(link) {
+            window.open(link, '_blank');
+        }
+
+        function openDashboard() {
+            document.getElementById('dashboard').classList.add('active');
+            if (isLoggedIn) {
+                showAdminPanel();
+            } else {
+                showLoginForm();
+            }
+        }
+
+        function closeDashboard() {
+            document.getElementById('dashboard').classList.remove('active');
+        }
+
+        function showLoginForm() {
+            document.getElementById('loginForm').classList.add('active');
+            document.getElementById('adminPanel').classList.remove('active');
+            document.getElementById('loginError').textContent = '';
+        }
+
+        function showAdminPanel() {
+            document.getElementById('loginForm').classList.remove('active');
+            document.getElementById('adminPanel').classList.add('active');
+            renderAdminProducts();
+        }
+
+        function login(e) {
+            e.preventDefault();
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+
+            if (username === ADMIN_USER && password === ADMIN_PASS) {
+                isLoggedIn = true;
+                showAdminPanel();
+            } else {
+                document.getElementById('loginError').textContent = 'Usuário ou senha incorretos!';
+            }
+        }
+
+        function renderAdminProducts() {
+            const list = document.getElementById('productList');
+            list.innerHTML = '<h3>Produtos Cadastrados</h3>' + products.map(product => `
+                <div class="product-item">
+                    <div class="product-item-info">
+                        <strong>${product.title}</strong> - R$ ${product.price.toFixed(2)}
+                    </div>
+                    <div class="product-item-actions">
+                        <button class="btn-edit" onclick="editProduct(${product.id})">Editar</button>
+                        <button class="btn-delete" onclick="deleteProduct(${product.id})">Excluir</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function showProductForm() {
+            document.getElementById('productFormContainer').style.display = 'block';
+            document.getElementById('formTitle').textContent = 'Novo Produto';
+            document.getElementById('editingId').value = '';
+            document.getElementById('productTitle').value = '';
+            document.getElementById('productDescription').value = '';
+            document.getElementById('productPrice').value = '';
+            document.getElementById('productImage').value = '';
+            document.getElementById('productLink').value = '';
+        }
+
+        function hideProductForm() {
+            document.getElementById('productFormContainer').style.display = 'none';
+        }
+
+        function saveProduct(e) {
+            e.preventDefault();
+            const id = document.getElementById('editingId').value;
+            const product = {
+                id: id ? parseInt(id) : Date.now(),
+                title: document.getElementById('productTitle').value,
+                description: document.getElementById('productDescription').value,
+                price: parseFloat(document.getElementById('productPrice').value),
+                image: document.getElementById('productImage').value,
+                link: document.getElementById('productLink').value
+            };
+
+            if (id) {
+                const index = products.findIndex(p => p.id === parseInt(id));
+                products[index] = product;
+            } else {
+                products.push(product);
+            }
+
+            saveToStorage();
+            renderProducts();
+            renderAdminProducts();
+            hideProductForm();
+        }
+
+        function editProduct(id) {
+            const product = products.find(p => p.id === id);
+            document.getElementById('editingId').value = product.id;
+            document.getElementById('productTitle').value = product.title;
+            document.getElementById('productDescription').value = product.description;
+            document.getElementById('productPrice').value = product.price;
+            document.getElementById('productImage').value = product.image;
+            document.getElementById('productLink').value = product.link;
+            document.getElementById('formTitle').textContent = 'Editar Produto';
+            document.getElementById('productFormContainer').style.display = 'block';
+        }
+
+        function deleteProduct(id) {
+            if (confirm('Tem certeza que deseja excluir este produto?')) {
+                products = products.filter(p => p.id !== id);
+                saveToStorage();
+                renderProducts();
+                renderAdminProducts();
+            }
+        }
+
+        init();
+    </script>
+</body>
+</html>
